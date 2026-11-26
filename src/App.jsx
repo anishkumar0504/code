@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 const CODE = `
 =============================
        AWS RDS PRACTICAL
@@ -108,54 +106,27 @@ def lambda_handler(event, context):
 `;
 
 export default function App() {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CODE.trim());
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch (e) {
-      console.error("Copy failed", e);
-    }
-  };
-
   return (
-    <div style={styles.page}>
-      <button onClick={copy} style={styles.button}>
-        {copied ? "Copied" : "Copy all"}
-      </button>
+    <>
+      <style>{`html, body { margin: 0; background: #000; } #root { max-width: none; margin: 0; padding: 0; text-align: left; }`}</style>
       <pre style={styles.pre}>{CODE}</pre>
-    </div>
+    </>
   );
 }
 
 const styles = {
-  page: {
-    minHeight: "100vh",
-    margin: 0,
-    padding: "24px",
-    background: "#fff",
-    color: "#111",
-    boxSizing: "border-box",
-  },
-  button: {
-    position: "fixed",
-    top: 16,
-    right: 16,
-    padding: "8px 14px",
-    border: "1px solid #888",
-    borderRadius: 6,
-    background: "#f5f5f5",
-    cursor: "pointer",
-    fontSize: 14,
-  },
   pre: {
     margin: 0,
+    padding: 8,
+    minHeight: "100vh",
+    boxSizing: "border-box",
+    background: "#000",
+    color: "#fff",
+    textAlign: "left",
     fontFamily: "ui-monospace, Menlo, Consolas, monospace",
-    fontSize: 14,
-    lineHeight: 1.5,
-    whiteSpace: "pre-wrap",
-    wordBreak: "break-word",
+    fontSize: 13,
+    lineHeight: 1.4,
+    whiteSpace: "pre",
+    overflowX: "auto",
   },
 };
